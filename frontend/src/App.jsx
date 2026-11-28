@@ -8,10 +8,6 @@ import {
 
 import './App.css';
 
-// ==========================================
-// HELPER FUNCTIONS
-// ==========================================
-
 const formatCurrency = (amount) => {
   return new Intl.NumberFormat('en-PH', {
     style: 'currency',
@@ -51,10 +47,6 @@ const getRegistrationNumber = (item) => {
   return item.registrationNumber || item.regNo || 'N/A';
 };
 
-// ==========================================
-// MAIN APPLICATION
-// ==========================================
-
 export default function App() {
 
   const [activePage, setActivePage] = useState('Dashboard');
@@ -73,10 +65,6 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(5);
   const [totalCount, setTotalCount] = useState(0);
-
-  // ========================================
-  // CALCULATE MOCK SUMMARY
-  // ========================================
 
   const calculateSummary = (data) => {
     return {
@@ -108,9 +96,6 @@ export default function App() {
     };
   };
 
-  // ========================================
-  // FILTER MOCK DATA
-  // ========================================
 
   const getFilteredData = useCallback(() => {
     return SAMPLE_REGISTRATIONS.filter((item) => {
@@ -136,9 +121,6 @@ export default function App() {
     });
   }, [searchTerm, selectedType, selectedStatus]);
 
-  // ========================================
-  // LOAD FALLBACK DATA
-  // ========================================
 
   const handleFallback = useCallback(() => {
 
@@ -160,9 +142,6 @@ export default function App() {
 
   }, [getFilteredData, currentPage, pageSize]);
 
-  // ========================================
-  // LOAD API DATA
-  // ========================================
 
   const loadData = useCallback(async () => {
 
@@ -222,10 +201,6 @@ export default function App() {
     loadData();
   }, [loadData]);
 
-  // ========================================
-  // FILTER HANDLERS
-  // ========================================
-
   const resetFilters = () => {
     setSearchTerm('');
     setSelectedType('');
@@ -237,10 +212,6 @@ export default function App() {
     1,
     Math.ceil(totalCount / pageSize)
   );
-
-  // ========================================
-  // KPI CARDS
-  // ========================================
 
   const kpiCards = [
     {
@@ -270,9 +241,6 @@ export default function App() {
     }
   ];
 
-  // ========================================
-  // NAVIGATION
-  // ========================================
 
   const navigation = [
     { label: 'Dashboard', icon: '▦' },
@@ -286,9 +254,6 @@ export default function App() {
     setSidebarOpen(false);
   };
 
-  // ========================================
-  // RENDER
-  // ========================================
 
   return (
 
@@ -314,9 +279,7 @@ export default function App() {
         />
       )}
 
-      {/* ==================================
-          SIDEBAR
-      ================================== */}
+      
 
       <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
 
@@ -325,7 +288,7 @@ export default function App() {
           <div className="sidebar-logo">
 
             <div className="logo-icon">
-              🏎️
+              <img src="carlogo.png" alt="Car Icon" />
             </div>
 
             <h2>Car Show</h2>
@@ -364,15 +327,17 @@ export default function App() {
 
           <p>DRIVE • SHOW • CELEBRATE</p>
 
-          <span>🏁</span>
+          <span>
+          <img 
+                      src="flag.png" 
+                      alt="Flag" 
+                      style={{ width: '100px', height: 'auto' }} 
+                    /></span>
 
         </div>
 
       </aside>
 
-      {/* ==================================
-          MAIN CONTENT
-      ================================== */}
 
       <main className="main-content">
 
@@ -417,10 +382,7 @@ export default function App() {
           </div>
         )}
 
-        {/* ==================================
-            DASHBOARD CONTENT
-        ================================== */}
-
+        
         {activePage === 'Dashboard' || activePage === 'Registrations' ? (
 
           <>
@@ -459,8 +421,13 @@ export default function App() {
 
                 <div className="registration-title">
 
-                  <span className="registration-icon">🚘</span>
-
+                <span className="registration-icon">
+                 <img 
+                      src="carlogo.png" 
+                      alt="Car Icon" 
+                      style={{ width: '100px', height: 'auto' }} 
+                    />
+                  </span>
                   <h2>
                     {activePage === 'Dashboard'
                       ? 'Registrations'
